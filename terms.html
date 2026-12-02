@@ -3,438 +3,163 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Invoice Maker Terms of Use</title>
-<meta name="description" content="Invoice Maker: estimates and invoices for contractors. Terms of Use.">
-<style>
-  :root {
-    --bg: #F5F7FA;
-    --surface: #FFFFFF;
-    --text: #101317;
-    --muted: #5B6572;
-    --border: #D9DEE4;
-    --accent: #0B5FFF;
-    --accent-soft: #EAF1FF;
-    --font-display: 'Space Grotesk', system-ui, sans-serif;
-    --font-body: 'IBM Plex Sans', -apple-system, Helvetica, Arial, sans-serif;
-    --font-mono: 'IBM Plex Mono', ui-monospace, Consolas, monospace;
-  }
-
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #0E1116;
-      --surface: #161B22;
-      --text: #EDF1F5;
-      --muted: #94A1B0;
-      --border: #262E38;
-      --accent: #5B92FF;
-      --accent-soft: rgba(91, 146, 255, 0.14);
-    }
-  }
-  :root[data-theme="dark"] {
-    --bg: #0E1116;
-    --surface: #161B22;
-    --text: #EDF1F5;
-    --muted: #94A1B0;
-    --border: #262E38;
-    --accent: #5B92FF;
-    --accent-soft: rgba(91, 146, 255, 0.14);
-  }
-
-  * { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; }
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: var(--font-body);
-    line-height: 1.65;
-    -webkit-font-smoothing: antialiased;
-  }
-  a { color: var(--accent); }
-  a:focus-visible, button:focus-visible, .nav-link:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-  }
-
-  .letterhead {
-    background: var(--surface);
-    border-bottom: 1px solid var(--border);
-  }
-  .letterhead-inner {
-    max-width: 1040px;
-    margin: 0 auto;
-    padding: 40px 24px 32px;
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 24px;
-    flex-wrap: wrap;
-  }
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-  .brand-mark {
-    width: 40px;
-    height: 40px;
-    border-radius: 10px;
-    background: var(--accent);
-    color: #fff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: 18px;
-    flex: none;
-  }
-  .brand-name {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: 20px;
-  }
-  .brand-tag {
-    font-size: 12.5px;
-    color: var(--muted);
-  }
-  .doc-meta {
-    text-align: right;
-  }
-  .doc-title {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: 26px;
-    color: var(--accent);
-    text-wrap: balance;
-  }
-  .doc-fields {
-    margin-top: 6px;
-    font-family: var(--font-mono);
-    font-size: 12px;
-    color: var(--muted);
-    display: grid;
-    gap: 2px;
-  }
-  .doc-fields span.label {
-    color: var(--muted);
-    letter-spacing: 0.04em;
-  }
-  .doc-fields b {
-    color: var(--text);
-    font-weight: 500;
-  }
-
-  .layout {
-    max-width: 1040px;
-    margin: 0 auto;
-    padding: 40px 24px 96px;
-    display: grid;
-    grid-template-columns: 220px minmax(0, 1fr);
-    gap: 56px;
-    align-items: start;
-  }
-  @media (max-width: 780px) {
-    .layout { grid-template-columns: 1fr; gap: 32px; }
-    .toc { display: none; }
-  }
-
-  .toc {
-    position: sticky;
-    top: 32px;
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
-  .toc-label {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-bottom: 10px;
-  }
-  .nav-link {
-    display: flex;
-    gap: 10px;
-    align-items: baseline;
-    padding: 7px 8px;
-    margin: 0 -8px;
-    border-radius: 8px;
-    text-decoration: none;
-    color: var(--muted);
-    font-size: 13.5px;
-    transition: background 0.15s ease, color 0.15s ease;
-  }
-  .nav-link:hover { background: var(--accent-soft); color: var(--text); }
-  .nav-link .n {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    color: var(--accent);
-    flex: none;
-    width: 18px;
-  }
-
-  main { max-width: 680px; min-width: 0; }
-
-  .lede {
-    font-size: 16px;
-    color: var(--muted);
-    margin: 0 0 40px;
-    padding-bottom: 32px;
-    border-bottom: 1px solid var(--border);
-  }
-  .lede strong { color: var(--text); }
-
-  section {
-    margin-bottom: 40px;
-    scroll-margin-top: 24px;
-  }
-  section h2 {
-    display: flex;
-    align-items: baseline;
-    gap: 12px;
-    font-family: var(--font-display);
-    font-size: 19px;
-    font-weight: 600;
-    margin: 0 0 14px;
-    text-wrap: balance;
-  }
-  section h2 .n {
-    font-family: var(--font-mono);
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--accent);
-  }
-  section p { margin: 0 0 14px; font-size: 15px; }
-  section ul { margin: 0 0 14px; padding-left: 20px; }
-  section li { margin-bottom: 8px; font-size: 15px; }
-  section li::marker { color: var(--accent); }
-
-  .card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 16px 18px;
-    margin: 0 0 14px;
-  }
-  .card-label {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-bottom: 6px;
-  }
-  .card p:last-child { margin-bottom: 0; }
-
-  .data-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin: 0 0 14px;
-    font-size: 13.5px;
-  }
-  .data-table th {
-    text-align: left;
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    color: var(--muted);
-    border-bottom: 2px solid var(--text);
-    padding: 8px 10px 8px 0;
-  }
-  .data-table td {
-    padding: 10px 10px 10px 0;
-    border-bottom: 1px solid var(--border);
-    vertical-align: top;
-  }
-  .data-table tr:last-child td { border-bottom: none; }
-  .pill {
-    display: inline-block;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    padding: 2px 8px;
-    border-radius: 999px;
-    background: var(--accent-soft);
-    color: var(--accent);
-    white-space: nowrap;
-  }
-
-  .contact-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 24px;
-  }
-  .contact-row {
-    display: flex;
-    justify-content: space-between;
-    gap: 16px;
-    padding: 10px 0;
-    border-bottom: 1px solid var(--border);
-    font-size: 14.5px;
-  }
-  .contact-row:last-child { border-bottom: none; }
-  .contact-row .k { color: var(--muted); }
-  .contact-row .v { text-align: right; font-weight: 500; }
-
-  .placeholder {
-    background: var(--accent-soft);
-    color: var(--accent);
-    padding: 1px 5px;
-    border-radius: 4px;
-    font-family: var(--font-mono);
-    font-size: 13px;
-  }
-
-  footer {
-    max-width: 1040px;
-    margin: 0 auto;
-    padding: 0 24px 48px;
-    color: var(--muted);
-    font-size: 12.5px;
-    border-top: 1px solid var(--border);
-    padding-top: 24px;
-  }
-  .site-nav { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 10px; font-size: 13px; }
-  .site-nav a { text-decoration: none; }
-  .site-nav a[aria-current="page"] { font-weight: 700; color: var(--text); }
-  footer a { margin: 0 6px; }
-</style>
+<title>Terms of Service · Invoice Maker</title>
+<meta name="description" content="The terms for using Invoice Maker by NADESOFT.">
+<meta name="theme-color" content="#0A0B0F">
+<link rel="icon" href="assets/img/icon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/img/icon-180.png">
+<link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-
-  <header class="letterhead">
-    <div class="letterhead-inner">
-      <div class="brand">
-        <div class="brand-mark" aria-hidden="true">IM</div>
-        <div>
-          <div class="brand-name">Invoice Maker</div>
-          <div class="brand-tag">Estimates &amp; invoices for contractors</div>
-          <nav class="site-nav" aria-label="Site"><a href="index.html">Home</a><a href="support.html">Support</a><a href="privacy-policy.html">Privacy Policy</a><a href="terms.html" aria-current="page">Terms of Use</a><a href="data-deletion.html">Delete Your Data</a></nav>
-        </div>
-      </div>
-      <div class="doc-meta">
-        <div class="doc-title">Terms of Use</div>
-        <div class="doc-fields">
-          <div><span class="label">Updated</span> <b>November 7, 2026</b></div>
-          <div><span class="label">Applies to</span> <b>Invoice Maker for iPhone &amp; Android</b></div>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <div class="layout">
-    <nav class="toc" aria-label="Sections">
-      <div class="toc-label">Contents</div>
-      <a class="nav-link" href="#agreement"><span class="n">01</span>Agreement</a>
-      <a class="nav-link" href="#license"><span class="n">02</span>License</a>
-      <a class="nav-link" href="#subscription"><span class="n">03</span>Pro subscription</a>
-      <a class="nav-link" href="#your-data"><span class="n">04</span>Your content</a>
-      <a class="nav-link" href="#no-advice"><span class="n">05</span>No professional advice</a>
-      <a class="nav-link" href="#services"><span class="n">06</span>Third-party services</a>
-      <a class="nav-link" href="#warranty"><span class="n">07</span>Disclaimer and liability</a>
-      <a class="nav-link" href="#apple"><span class="n">08</span>Apple App Store terms</a>
-      <a class="nav-link" href="#law"><span class="n">09</span>Governing law</a>
-      <a class="nav-link" href="#changes"><span class="n">10</span>Changes</a>
-      <a class="nav-link" href="#contact"><span class="n">11</span>Contact</a>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/img/icon-64.png" alt="" width="32" height="32">Invoice Maker</a>
+    <nav aria-label="Main">
+      <ul class="nav">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="support.html">Support</a></li>
+        <li><a href="privacy-policy.html">Privacy</a></li>
+        <li><a href="terms.html" aria-current="page">Terms</a></li>
+        <li><a href="data-deletion.html">Delete data</a></li>
+      </ul>
     </nav>
+  </div>
+</header>
 
-    <main>
-      <p class="lede">The terms for using Invoice Maker.</p>
-
-      <section id="agreement">
-        <h2><span class="n">01</span>Agreement</h2>
-        <p>These terms apply to your use of Invoice Maker (the "app"), provided by Abdullah Al Mahmud ("we"). By using the app you agree to them.
-          If you downloaded the app from the Apple App Store, Apple's
-          <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Licensed Application End User License
-          Agreement</a> also applies; if these terms conflict with it, Apple's agreement wins.</p>
-      </section>
-
-      <section id="license">
-        <h2><span class="n">02</span>License</h2>
-        <p>We give you a personal, non-transferable license to use the app on devices you own or control, for your own
-          business. You may not copy, resell, reverse engineer or misuse the app or its services.</p>
-      </section>
-
-      <section id="subscription">
-        <h2><span class="n">03</span>Pro subscription</h2>
-        <ul>
-          <li>The free plan includes 5 new estimates or invoices per calendar month. Invoice Maker Pro removes this limit and adds the
-            features described in the app.</li>
-          <li>Pro is an auto-renewing subscription, billed to your Apple ID or Google Play account when you confirm the purchase.
-            It renews automatically unless you cancel at least 24 hours before the end of the current period.</li>
-          <li>You can manage or cancel it in your App Store or Google Play account settings. Refunds are handled by Apple or
-            Google under their policies.</li>
-        </ul>
-      </section>
-
-      <section id="your-data">
-        <h2><span class="n">04</span>Your content</h2>
-        <p>You own the data you enter. You are responsible for it being accurate and lawful, and for having permission to store
-          your clients' details. How we handle data is described in the <a href="privacy-policy.html">Privacy Policy</a>.</p>
-      </section>
-
-      <section id="no-advice">
-        <h2><span class="n">05</span>No professional advice</h2>
-        <p>The app helps you prepare estimates and invoices. It is not tax, legal or accounting advice. You are responsible
-          for your prices, tax rates and totals, and for meeting the invoicing and tax rules where you work.</p>
-      </section>
-
-      <section id="services">
-        <h2><span class="n">06</span>Third-party services</h2>
-        <p>Optional sync uses Google Firebase. Purchases are processed by Apple or Google. Sharing a PDF hands it to the app
-          you choose. These services are covered by their own terms.</p>
-      </section>
-
-      <section id="warranty">
-        <h2><span class="n">07</span>Disclaimer and liability</h2>
-        <p>The app is provided "as is", without warranties of any kind, to the extent the law allows. We are not liable for
-          lost profits, lost data or indirect damages arising from your use of the app. Keep your own copies of important
-          documents. Nothing here limits rights you have under consumer law that cannot be waived.</p>
-      </section>
-
-      <section id="apple">
-        <h2><span class="n">08</span>Apple App Store terms</h2>
-        <ul>
-          <li>These terms are between you and us, not Apple. Apple is not responsible for the app or its content.</li>
-          <li>Apple has no obligation to provide maintenance or support for the app.</li>
-          <li>If the app fails to meet an applicable warranty, you may notify Apple and Apple will refund the purchase price, if
-            any. Apple has no other warranty obligation for the app.</li>
-          <li>We, not Apple, are responsible for handling any claims about the app, including product liability, failure to
-            meet legal or regulatory requirements, and consumer protection claims.</li>
-          <li>We, not Apple, are responsible for investigating and handling any claim that the app infringes someone's
-            intellectual property.</li>
-          <li>You confirm that you are not in a country subject to a U.S. Government embargo or listed as a "terrorist
-            supporting" country, and that you are not on a U.S. Government list of prohibited or restricted parties.</li>
-          <li>Apple and its subsidiaries are third-party beneficiaries of these terms and may enforce them against you.</li>
-        </ul>
-      </section>
-
-      <section id="law">
-        <h2><span class="n">09</span>Governing law</h2>
-        <p>These terms are governed by the laws of Bangladesh, except where your local consumer law says otherwise.</p>
-      </section>
-
-      <section id="changes">
-        <h2><span class="n">10</span>Changes</h2>
-        <p>We may update these terms. We will change the date at the top of this page when we do.</p>
-      </section>
-
-      <section id="contact">
-        <h2><span class="n">11</span>Contact</h2>
-        <div class="contact-card">
-          <div class="contact-row"><span class="k">Developer</span><span class="v">Abdullah Al Mahmud</span></div>
-          <div class="contact-row"><span class="k">Email</span><span class="v"><a href="mailto:abdudevs@gmail.com">abdudevs@gmail.com</a></span></div>
-          <div class="contact-row"><span class="k">App</span><span class="v">Invoice Maker (com.nadesoft.quoteit)</span></div>
-        </div>
-      </section>
-    </main>
+<main id="main" class="wrap narrow doc">
+  <div class="doc-head">
+    <p class="eyebrow">Invoice Maker</p>
+    <h1>Terms of Service</h1>
+    <p class="meta">Effective date: <strong>December 2, 2026</strong></p>
   </div>
 
-  <footer>
-    Invoice Maker · Terms of Use · Updated November 7, 2026<br>
-    <a href="index.html">Home</a><a href="support.html">Support</a><a href="privacy-policy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a><a href="data-deletion.html">Delete Your Data</a>
-  </footer>
+  <p>These terms are an agreement between you and <strong>NADESOFT</strong> ("we", "us") for the Invoice Maker app and this website. By using the app you accept them. If you don't, please don't use the app. Our <a href="privacy-policy.html">Privacy Policy</a> explains how we handle your data.</p>
 
+  <nav class="toc" aria-label="Contents">
+    <ol>
+      <li><a href="#licence">Using the app</a></li>
+      <li><a href="#advice">Not professional advice</a></li>
+      <li><a href="#account">Accounts and age</a></li>
+      <li><a href="#content">Your content</a></li>
+      <li><a href="#use">Acceptable use</a></li>
+      <li><a href="#ip">Our intellectual property</a></li>
+      <li><a href="#pro">Pro and subscriptions</a></li>
+      <li><a href="#ending">Ending use</a></li>
+      <li><a href="#disclaimer">Disclaimer and liability</a></li>
+      <li><a href="#apple">Apple App Store terms</a></li>
+      <li><a href="#changes">Changes</a></li>
+      <li><a href="#law">Governing law</a></li>
+      <li><a href="#general">General</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ol>
+  </nav>
+
+  <section id="licence">
+    <h2>1. Using the app</h2>
+    <p>We give you a personal, non-exclusive, non-transferable, revocable licence to install and use Invoice Maker on devices you own or control, for your own business, under these terms and the rules of the store you got it from.</p>
+  </section>
+
+  <section id="advice">
+    <h2>2. Not professional advice</h2>
+    <p>Invoice Maker helps you prepare estimates, invoices and receipts. It is not legal, tax or accounting advice. You are responsible for the prices, taxes, numbering and wording on your documents and for meeting the invoicing and tax rules where you work. Text read from scans can contain mistakes; check it before you rely on it.</p>
+  </section>
+
+  <section id="account">
+    <h2>3. Accounts and age</h2>
+    <p>You can use the app without an account. If you create one, give a real email address, keep your password private and tell us if you think someone else is using it. You must be at least 13, or the minimum age for consent in your country if higher, and old enough to enter a contract where you live. If you invite crew, you are responsible for who you invite and for removing people who should no longer have access.</p>
+  </section>
+
+  <section id="content">
+    <h2>4. Your content</h2>
+    <p>Everything you enter or scan, including your business details, clients, prices, documents, signatures and scans, belongs to you. If you turn on sync, you give us a limited licence to store, copy and transfer that content only so we can provide backup, sync and crew sharing. The licence ends when you delete the content or your account. You confirm you have the right to store your clients' details and to collect their signatures.</p>
+  </section>
+
+  <section id="use">
+    <h2>5. Acceptable use</h2>
+    <p>Don't use Invoice Maker to commit fraud, create fake or misleading documents, break the law, infringe others' rights, or harass anyone. Don't try to break, overload, reverse engineer or get around the app's security, the purchase checks or the crew limits, except where the law allows it. We may suspend an account that does any of these.</p>
+  </section>
+
+  <section id="ip">
+    <h2>6. Our intellectual property</h2>
+    <p>The app, its design, PDF templates, artwork, name and logo belong to NADESOFT or our licensors. These terms don't give you any rights to them beyond the licence in section 1. Documents you create with the templates are yours to send and keep.</p>
+  </section>
+
+  <section id="pro">
+    <h2>7. Pro and subscriptions</h2>
+    <ul>
+      <li>The free plan includes up to 5 new estimates and invoices a month and one PDF template. Pro removes the limit and adds the other features shown in the app.</li>
+      <li>Pro is an auto-renewing monthly or yearly subscription sold by Apple or Google. Payment is charged to your store account when you confirm the purchase. It renews automatically unless you cancel at least 24 hours before the end of the current period. If a free trial is offered, any unused part of it ends when you buy.</li>
+      <li>Manage or cancel in your App Store or Google Play account settings. Deleting the app does not cancel a subscription.</li>
+      <li>Refunds are handled by Apple or Google under their policies. Nothing here limits your rights under consumer law.</li>
+      <li>A business owner's Pro also unlocks Pro for crew in that business while the owner's subscription is active.</li>
+      <li>Prices are shown in the app before you buy and may change. A change applies from your next renewal, after the store notifies you.</li>
+    </ul>
+  </section>
+
+  <section id="ending">
+    <h2>8. Ending use</h2>
+    <p>You can stop using the app at any time, delete your account in the app, and remove the app. We may suspend or end your access if you seriously or repeatedly break these terms, or if we stop offering the app. If we stop the cloud service, we will give reasonable notice so you can keep your data, which remains on your device.</p>
+  </section>
+
+  <section id="disclaimer">
+    <h2>9. Disclaimer and limitation of liability</h2>
+    <p>We work hard to keep Invoice Maker accurate and available, but it is provided "as is" and "as available". As far as the law allows, we don't promise it will be error-free or uninterrupted, or that totals, taxes or scanned text will be correct for your situation. Keep your own copies of important documents.</p>
+    <p>As far as the law allows, NADESOFT is not liable for indirect or consequential loss, or for lost profits, business or data. Our total liability for any claim about the app is limited to the amount you paid for it in the 12 months before the claim. Nothing in these terms limits liability that cannot be limited by law, such as for fraud, or for death or personal injury caused by negligence, or your statutory rights as a consumer.</p>
+  </section>
+
+  <section id="apple">
+    <h2>10. Apple App Store terms</h2>
+    <p>If you got Invoice Maker from Apple's App Store, these terms also apply:</p>
+    <ol>
+      <li><strong>Parties.</strong> These terms are between you and NADESOFT only, not Apple. NADESOFT, not Apple, is solely responsible for the app and its content.</li>
+      <li><strong>Scope of licence.</strong> Your licence is limited to using the app on Apple-branded products that you own or control, as permitted by the Usage Rules in the Apple Media Services Terms and Conditions. Other accounts associated with you through Family Sharing or volume purchasing may also use it.</li>
+      <li><strong>Maintenance and support.</strong> NADESOFT is solely responsible for maintenance and support of the app. Apple has no obligation to provide any maintenance or support services.</li>
+      <li><strong>Warranty.</strong> NADESOFT is responsible for any product warranties, whether express or implied by law, that are not effectively disclaimed. If the app fails to conform to an applicable warranty, you may notify Apple and Apple will refund the purchase price, if any. To the maximum extent permitted by law, Apple has no other warranty obligation for the app, and any other claims, losses, liabilities, damages, costs or expenses from a failure to conform to a warranty are NADESOFT's responsibility.</li>
+      <li><strong>Product claims.</strong> NADESOFT, not Apple, is responsible for addressing any claims by you or a third party relating to the app or your possession and use of it, including product liability claims, claims that the app fails to conform to any legal or regulatory requirement, and claims under consumer protection, privacy or similar laws.</li>
+      <li><strong>Intellectual property.</strong> If a third party claims that the app or your possession and use of it infringes their intellectual property rights, NADESOFT, not Apple, is solely responsible for the investigation, defence, settlement and discharge of that claim.</li>
+      <li><strong>Legal compliance.</strong> You confirm that you are not located in a country subject to a U.S. Government embargo or designated by the U.S. Government as a "terrorist supporting" country, and that you are not on any U.S. Government list of prohibited or restricted parties.</li>
+      <li><strong>Developer contact.</strong> Questions, complaints or claims about the app go to NADESOFT at <a href="mailto:contact@nadesoft.bd">contact@nadesoft.bd</a>.</li>
+      <li><strong>Third-party terms.</strong> You must comply with any third-party agreement that applies when you use the app, such as your mobile carrier's.</li>
+      <li><strong>Third-party beneficiary.</strong> Apple and its subsidiaries are third-party beneficiaries of these terms. Once you accept them, Apple has the right, and is deemed to have accepted the right, to enforce them against you as a third-party beneficiary.</li>
+    </ol>
+  </section>
+
+  <section id="changes">
+    <h2>11. Changes</h2>
+    <p>We may update these terms when the app or the law changes. We will change the effective date at the top, and for significant changes we will tell you in the app or the store's release notes before they apply. If you keep using the app after that, the new terms apply.</p>
+  </section>
+
+  <section id="law">
+    <h2>12. Governing law</h2>
+    <p>These terms are governed by the laws of the People's Republic of Bangladesh. The courts of Dhaka, Bangladesh have jurisdiction over any dispute, without taking away any right you have to bring a claim in the courts of the country where you live, or any mandatory consumer protection law of that country.</p>
+  </section>
+
+  <section id="general">
+    <h2>13. General</h2>
+    <p>If part of these terms can't be enforced, the rest still applies. If we don't enforce a term straight away, we can still enforce it later. You may not transfer these terms to someone else; we may transfer them to a business that takes over the app, provided your rights are not reduced. These terms and the Privacy Policy are the whole agreement between us about the app.</p>
+  </section>
+
+  <section id="contact">
+    <h2>14. Contact</h2>
+    <div class="contact-card">
+      <p><strong>NADESOFT</strong>, Bangladesh</p>
+      <p>Email: <a href="mailto:contact@nadesoft.bd">contact@nadesoft.bd</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>© 2026 NADESOFT · <a href="mailto:contact@nadesoft.bd">contact@nadesoft.bd</a></p>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="support.html">Support</a></li>
+      <li><a href="privacy-policy.html">Privacy Policy</a></li>
+      <li><a href="terms.html">Terms of Service</a></li>
+      <li><a href="data-deletion.html">Delete your data</a></li>
+    </ul>
+  </div>
+</footer>
 </body>
 </html>

@@ -3,388 +3,110 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Delete Your Invoice Maker Data</title>
-<meta name="description" content="Invoice Maker: estimates and invoices for contractors. Delete Your Data.">
-<style>
-  :root {
-    --bg: #F5F7FA;
-    --surface: #FFFFFF;
-    --text: #101317;
-    --muted: #5B6572;
-    --border: #D9DEE4;
-    --accent: #0B5FFF;
-    --accent-soft: #EAF1FF;
-    --font-display: 'Space Grotesk', system-ui, sans-serif;
-    --font-body: 'IBM Plex Sans', -apple-system, Helvetica, Arial, sans-serif;
-    --font-mono: 'IBM Plex Mono', ui-monospace, Consolas, monospace;
-  }
-
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #0E1116;
-      --surface: #161B22;
-      --text: #EDF1F5;
-      --muted: #94A1B0;
-      --border: #262E38;
-      --accent: #5B92FF;
-      --accent-soft: rgba(91, 146, 255, 0.14);
-    }
-  }
-  :root[data-theme="dark"] {
-    --bg: #0E1116;
-    --surface: #161B22;
-    --text: #EDF1F5;
-    --muted: #94A1B0;
-    --border: #262E38;
-    --accent: #5B92FF;
-    --accent-soft: rgba(91, 146, 255, 0.14);
-  }
-
-  * { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; }
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: var(--font-body);
-    line-height: 1.65;
-    -webkit-font-smoothing: antialiased;
-  }
-  a { color: var(--accent); }
-  a:focus-visible, button:focus-visible, .nav-link:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-  }
-
-  .letterhead {
-    background: var(--surface);
-    border-bottom: 1px solid var(--border);
-  }
-  .letterhead-inner {
-    max-width: 1040px;
-    margin: 0 auto;
-    padding: 40px 24px 32px;
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 24px;
-    flex-wrap: wrap;
-  }
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-  .brand-mark {
-    width: 40px;
-    height: 40px;
-    border-radius: 10px;
-    background: var(--accent);
-    color: #fff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: 18px;
-    flex: none;
-  }
-  .brand-name {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: 20px;
-  }
-  .brand-tag {
-    font-size: 12.5px;
-    color: var(--muted);
-  }
-  .doc-meta {
-    text-align: right;
-  }
-  .doc-title {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: 26px;
-    color: var(--accent);
-    text-wrap: balance;
-  }
-  .doc-fields {
-    margin-top: 6px;
-    font-family: var(--font-mono);
-    font-size: 12px;
-    color: var(--muted);
-    display: grid;
-    gap: 2px;
-  }
-  .doc-fields span.label {
-    color: var(--muted);
-    letter-spacing: 0.04em;
-  }
-  .doc-fields b {
-    color: var(--text);
-    font-weight: 500;
-  }
-
-  .layout {
-    max-width: 1040px;
-    margin: 0 auto;
-    padding: 40px 24px 96px;
-    display: grid;
-    grid-template-columns: 220px minmax(0, 1fr);
-    gap: 56px;
-    align-items: start;
-  }
-  @media (max-width: 780px) {
-    .layout { grid-template-columns: 1fr; gap: 32px; }
-    .toc { display: none; }
-  }
-
-  .toc {
-    position: sticky;
-    top: 32px;
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
-  .toc-label {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-bottom: 10px;
-  }
-  .nav-link {
-    display: flex;
-    gap: 10px;
-    align-items: baseline;
-    padding: 7px 8px;
-    margin: 0 -8px;
-    border-radius: 8px;
-    text-decoration: none;
-    color: var(--muted);
-    font-size: 13.5px;
-    transition: background 0.15s ease, color 0.15s ease;
-  }
-  .nav-link:hover { background: var(--accent-soft); color: var(--text); }
-  .nav-link .n {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    color: var(--accent);
-    flex: none;
-    width: 18px;
-  }
-
-  main { max-width: 680px; min-width: 0; }
-
-  .lede {
-    font-size: 16px;
-    color: var(--muted);
-    margin: 0 0 40px;
-    padding-bottom: 32px;
-    border-bottom: 1px solid var(--border);
-  }
-  .lede strong { color: var(--text); }
-
-  section {
-    margin-bottom: 40px;
-    scroll-margin-top: 24px;
-  }
-  section h2 {
-    display: flex;
-    align-items: baseline;
-    gap: 12px;
-    font-family: var(--font-display);
-    font-size: 19px;
-    font-weight: 600;
-    margin: 0 0 14px;
-    text-wrap: balance;
-  }
-  section h2 .n {
-    font-family: var(--font-mono);
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--accent);
-  }
-  section p { margin: 0 0 14px; font-size: 15px; }
-  section ul { margin: 0 0 14px; padding-left: 20px; }
-  section li { margin-bottom: 8px; font-size: 15px; }
-  section li::marker { color: var(--accent); }
-
-  .card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 16px 18px;
-    margin: 0 0 14px;
-  }
-  .card-label {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-bottom: 6px;
-  }
-  .card p:last-child { margin-bottom: 0; }
-
-  .data-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin: 0 0 14px;
-    font-size: 13.5px;
-  }
-  .data-table th {
-    text-align: left;
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    color: var(--muted);
-    border-bottom: 2px solid var(--text);
-    padding: 8px 10px 8px 0;
-  }
-  .data-table td {
-    padding: 10px 10px 10px 0;
-    border-bottom: 1px solid var(--border);
-    vertical-align: top;
-  }
-  .data-table tr:last-child td { border-bottom: none; }
-  .pill {
-    display: inline-block;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    padding: 2px 8px;
-    border-radius: 999px;
-    background: var(--accent-soft);
-    color: var(--accent);
-    white-space: nowrap;
-  }
-
-  .contact-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 24px;
-  }
-  .contact-row {
-    display: flex;
-    justify-content: space-between;
-    gap: 16px;
-    padding: 10px 0;
-    border-bottom: 1px solid var(--border);
-    font-size: 14.5px;
-  }
-  .contact-row:last-child { border-bottom: none; }
-  .contact-row .k { color: var(--muted); }
-  .contact-row .v { text-align: right; font-weight: 500; }
-
-  .placeholder {
-    background: var(--accent-soft);
-    color: var(--accent);
-    padding: 1px 5px;
-    border-radius: 4px;
-    font-family: var(--font-mono);
-    font-size: 13px;
-  }
-
-  footer {
-    max-width: 1040px;
-    margin: 0 auto;
-    padding: 0 24px 48px;
-    color: var(--muted);
-    font-size: 12.5px;
-    border-top: 1px solid var(--border);
-    padding-top: 24px;
-  }
-  .site-nav { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 10px; font-size: 13px; }
-  .site-nav a { text-decoration: none; }
-  .site-nav a[aria-current="page"] { font-weight: 700; color: var(--text); }
-  footer a { margin: 0 6px; }
-</style>
+<title>Delete your data · Invoice Maker</title>
+<meta name="description" content="How to delete your Invoice Maker account and data, in the app or by email.">
+<meta name="theme-color" content="#0A0B0F">
+<link rel="icon" href="assets/img/icon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/img/icon-180.png">
+<link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-
-  <header class="letterhead">
-    <div class="letterhead-inner">
-      <div class="brand">
-        <div class="brand-mark" aria-hidden="true">IM</div>
-        <div>
-          <div class="brand-name">Invoice Maker</div>
-          <div class="brand-tag">Estimates &amp; invoices for contractors</div>
-          <nav class="site-nav" aria-label="Site"><a href="index.html">Home</a><a href="support.html">Support</a><a href="privacy-policy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a><a href="data-deletion.html" aria-current="page">Delete Your Data</a></nav>
-        </div>
-      </div>
-      <div class="doc-meta">
-        <div class="doc-title">Delete Your Data</div>
-        <div class="doc-fields">
-          <div><span class="label">Updated</span> <b>November 7, 2026</b></div>
-          <div><span class="label">Applies to</span> <b>Invoice Maker for iPhone &amp; Android</b></div>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <div class="layout">
-    <nav class="toc" aria-label="Sections">
-      <div class="toc-label">Contents</div>
-      <a class="nav-link" href="#in-app"><span class="n">01</span>Delete your account in the app</a>
-      <a class="nav-link" href="#what"><span class="n">02</span>What is deleted</a>
-      <a class="nav-link" href="#no-account"><span class="n">03</span>If you never signed in</a>
-      <a class="nav-link" href="#subscription"><span class="n">04</span>Subscriptions</a>
-      <a class="nav-link" href="#request"><span class="n">05</span>Ask us to delete it</a>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/img/icon-64.png" alt="" width="32" height="32">Invoice Maker</a>
+    <nav aria-label="Main">
+      <ul class="nav">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="support.html">Support</a></li>
+        <li><a href="privacy-policy.html">Privacy</a></li>
+        <li><a href="terms.html">Terms</a></li>
+        <li><a href="data-deletion.html" aria-current="page">Delete data</a></li>
+      </ul>
     </nav>
+  </div>
+</header>
 
-    <main>
-      <p class="lede">How to delete your Invoice Maker account and data.</p>
-
-      <section id="in-app">
-        <h2><span class="n">01</span>Delete your account in the app</h2>
-        <ol>
-          <li>Open Invoice Maker and go to <strong>Settings</strong>.</li>
-          <li>Tap <strong>Manage Account &amp; Sync</strong>.</li>
-          <li>Tap <strong>Delete My Account</strong>, enter your password, and confirm.</li>
-        </ol>
-        <p>This happens immediately and cannot be undone.</p>
-      </section>
-
-      <section id="what">
-        <h2><span class="n">02</span>What is deleted</h2>
-        <ul>
-          <li>Your account (email address and sign-in).</li>
-          <li><strong>If you own the business:</strong> its whole cloud copy, including clients, catalog, estimates, invoices,
-            payments, signatures, crew list and open invite codes. Your crew loses access to it.</li>
-          <li><strong>If you are a crew member:</strong> your membership. The owner's business is not affected.</li>
-        </ul>
-        <p>Data on your phone is not deleted, so you can keep using the app offline. To remove it, delete the app.</p>
-      </section>
-
-      <section id="no-account">
-        <h2><span class="n">03</span>If you never signed in</h2>
-        <p>All your data is on your phone only. Deleting the app deletes it. Nothing is stored on our side.</p>
-      </section>
-
-      <section id="subscription">
-        <h2><span class="n">04</span>Subscriptions</h2>
-        <p>Deleting your account does not cancel a Pro subscription. Cancel it on iPhone in Settings &gt; your name &gt;
-          Subscriptions, or on Android in Google Play &gt; Payments &amp; subscriptions.</p>
-      </section>
-
-      <section id="request">
-        <h2><span class="n">05</span>Ask us to delete it</h2>
-        <p>If you can't use the app, email us from the address on your account and we will delete your account and cloud data
-          within 30 days.</p>
-        <div class="contact-card">
-          <div class="contact-row"><span class="k">Developer</span><span class="v">Abdullah Al Mahmud</span></div>
-          <div class="contact-row"><span class="k">Email</span><span class="v"><a href="mailto:abdudevs@gmail.com">abdudevs@gmail.com</a></span></div>
-          <div class="contact-row"><span class="k">App</span><span class="v">Invoice Maker (com.nadesoft.quoteit)</span></div>
-        </div>
-      </section>
-    </main>
+<main id="main" class="wrap narrow doc">
+  <div class="doc-head">
+    <p class="eyebrow">Invoice Maker by NADESOFT</p>
+    <h1>Delete your account and data</h1>
+    <p>This page explains how to delete your <strong>Invoice Maker</strong> account and the data linked to it. Invoice Maker is developed by <strong>NADESOFT</strong>.</p>
   </div>
 
-  <footer>
-    Invoice Maker · Delete Your Data · Updated November 7, 2026<br>
-    <a href="index.html">Home</a><a href="support.html">Support</a><a href="privacy-policy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a><a href="data-deletion.html">Delete Your Data</a>
-  </footer>
+  <div class="note">
+    <p><strong>Never signed in?</strong> Then everything is on your phone only and we hold nothing. To delete it, remove the app.</p>
+  </div>
 
+  <section id="in-app">
+    <h2>Delete in the app</h2>
+    <ol class="steps">
+      <li>Open Invoice Maker and go to <span class="ui">Settings</span>.</li>
+      <li>Tap <span class="ui">Account &amp; sync</span>.</li>
+      <li>Tap <span class="ui">Delete my account</span>.</li>
+      <li>Enter your password and tap <span class="ui">Permanently delete account</span>.</li>
+    </ol>
+    <p>Deletion happens straight away and cannot be undone.</p>
+  </section>
+
+  <section id="by-email">
+    <h2>Delete without the app</h2>
+    <p>Email us from the email address you use to sign in, so we know the request is yours:</p>
+    <div class="contact-card">
+      <p>To: <a href="mailto:contact@nadesoft.bd?subject=Delete%20my%20Invoice%20Maker%20account">contact@nadesoft.bd</a></p>
+      <p>Subject: <strong>Delete my Invoice Maker account</strong></p>
+    </div>
+    <p>We will delete your account and cloud data and confirm by email within <strong>14 days</strong>. If you write from a different address, we will ask you to confirm from the account's address first.</p>
+    <p class="buttons"><a class="btn btn-plain" href="mailto:contact@nadesoft.bd?subject=Delete%20my%20Invoice%20Maker%20account">Email a deletion request</a></p>
+  </section>
+
+  <section id="what">
+    <h2>What is deleted</h2>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">If you are</th><th scope="col">What we delete</th></tr></thead>
+      <tbody>
+        <tr><td data-label="If you are">A business owner</td><td data-label="What we delete">Your account (email and password), and the whole business in the cloud: business profile, clients, price list, estimates, invoices, payments, signatures, crew memberships and open invite codes. Your crew lose access to it.</td></tr>
+        <tr><td data-label="If you are">A crew member</td><td data-label="What we delete">Your account and your membership of the business. The owner's business and its documents stay with the owner.</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <section id="kept">
+    <h2>What is kept, and for how long</h2>
+    <ul>
+      <li><strong>Data on your phone</strong> stays until you remove the app, so you can keep working offline. Removing the app deletes it, including scans.</li>
+      <li><strong>Backups</strong>: deleted data leaves our live database at once. Residual copies in Google's infrastructure are erased on Google's normal schedule, which can take up to about 180 days. They are not used or restored.</li>
+      <li><strong>Purchase records</strong> are kept by Apple or Google under their own rules. Deleting your account does not cancel a subscription; cancel it in your App Store or Google Play settings.</li>
+      <li><strong>Our emails with you</strong> about the request are kept for up to 2 years, as a record that we handled it.</li>
+    </ul>
+  </section>
+
+  <section id="partial">
+    <h2>Deleting only some data</h2>
+    <p>You can delete a client, price-list item, estimate, invoice or scan in the app without deleting your account.</p>
+    <ul>
+      <li><strong>Scans</strong> are erased from your phone straight away. They are never in the cloud.</li>
+      <li><strong>Clients, items, estimates and invoices</strong> disappear from the app on every device after the next sync. To make that work across devices, the record is <em>marked as deleted</em> rather than erased, on your phone and, if you sync, in the cloud. It is erased for good when you delete your account (or, on your phone, when you remove the app). If you want a single record erased from the cloud sooner, email us.</li>
+      <li>The business owner can remove a crew member from <span class="ui">Settings</span> → <span class="ui">Crew</span>.</li>
+    </ul>
+  </section>
+
+  <p>More detail is in our <a href="privacy-policy.html">Privacy Policy</a>.</p>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>© 2026 NADESOFT · <a href="mailto:contact@nadesoft.bd">contact@nadesoft.bd</a></p>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="support.html">Support</a></li>
+      <li><a href="privacy-policy.html">Privacy Policy</a></li>
+      <li><a href="terms.html">Terms of Service</a></li>
+      <li><a href="data-deletion.html">Delete your data</a></li>
+    </ul>
+  </div>
+</footer>
 </body>
 </html>
